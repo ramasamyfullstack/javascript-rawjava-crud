@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <a href="jstest.html">user list</a>
+
+
+    <h1>User Management</h1>
+
+    <!-- Add User Form -->
+    <form id="addForm">
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="number" id="age" placeholder="Age" required>
+        <input type="text" id="city" placeholder="City" required>
+        <button type="submit">Add User</button>
+    </form>
+
+
+    <script>
+
+        document.getElementById('addForm').addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const age = document.getElementById('age').value;
+            const city = document.getElementById('city').value;
+            let newUser = {
+                name: name,
+                email: email,
+                age: age,
+                city: city
+            }
+
+            fetch("http://localhost:8080/users", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(newUser)
+            })
+                .then(res => res.json())
+                .then(data => {
+                    console.log("Saved : ", data);
+                    document.getElementById('addForm').reset();
+                    document.location.href="jstest.html"
+                }
+                )
+                .catch(err => console.log("Error : ", err));
+        })
+
+    </script>
+
+</body>
+
+</html>
